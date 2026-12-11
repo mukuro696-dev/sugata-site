@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sugata Pro — Sugata</title>
+<link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="./">Sugata</a><nav><a href="./" aria-current="page">Pro</a> <span aria-hidden="true">|</span> <a href="./ja/" hreflang="ja" lang="ja">日本語</a></nav></div></header>
+<main>
+
+<div class="hero"><div><h1>Sugata Pro</h1><p class="tagline">The paid version of Sugata, a WordPress plugin that publishes company information for search engines and AI assistants.</p><p class="lead"><strong>Enter a company's offices, departments, products and services once in WordPress, and Sugata Pro publishes them as company information that search engines and AI assistants can read. It runs alongside the SEO plugin you already use.</strong></p><p class="status">Pro is not on sale yet. The free version is available now.</p>
+<p class="cta"><a class="btn primary" href="https://wordpress.org/plugins/sugata/">Download the free version</a></p></div><figure class="org" aria-label="Example: locations and departments entered in the admin, and the output on the page"><div class="pane"><p class="pane-label">Entered in the WordPress admin</p><ul class="tree"><li><span class="node">Head office</span><small>Location</small><ul><li><span class="node">Boston branch</span><small>Location</small><ul><li><span class="node">Sales</span><small>Department</small></li></ul></li></ul></li><li><span class="node">Chicago office</span><small>Location</small></li></ul></div><div class="pane"><p class="pane-label">Output on the page (JSON-LD)</p><pre class="out"><code>{ &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Head office&quot; }
+{ &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Boston branch&quot;,
+  &quot;containedInPlace&quot;: … }
+{ &quot;@type&quot;: &quot;Organization&quot;, &quot;name&quot;: &quot;Sales&quot;,
+  &quot;location&quot;: … }</code></pre></div><figcaption>Example data (output shortened). JSON-LD is a format written for search engines and AI assistants to read.</figcaption></figure></div><dl class="facts"><div><dt>Price (US dollars)</dt><dd>From $59 a year</dd></div><div><dt>If you stop renewing</dt><dd>Output keeps running</dd></div><div><dt>Refund requests</dt><dd>Within 14 days of first purchase</dd></div><div><dt>Items in Pro</dt><dd>Up to 200 in total</dd></div></dl>
+<p>The free version publishes one organization and the website. Pro adds what is inside the company (locations and departments, products and services, several contact points) and links it to the organization. Pro is also for a company with one office, if it publishes its products or services. Pro also handles sites in more than one language with Polylang (a multilingual plugin).</p>
+
+<p>Sugata writes a company's information as JSON-LD (schema.org) to help search engines and AI assistants understand who the company is. It does not replace your SEO plugin: it adds the company layer (the organization, its locations and departments, and its products and services) and links these together, as in the example below.</p>
+<p class="label"><strong>In short:</strong></p>
+<ul class="points">
+<li>For the person in charge at the company: you provide a list of locations, departments, products and services (rows pasted from a spreadsheet can be added in one go). Whoever manages the WordPress site, such as your web developer, installs and sets it up (an administrator account is needed).</li>
+<li>If your SEO plugin also outputs the organization, see <a href="#seo">With Yoast SEO or Rank Math</a> to keep the two consistent.</li>
+<li>From $59 a year, in US dollars (see <a href="#pricing">Pricing</a>).</li>
+<li>One annual license. If you stop renewing, your output keeps working (see <a href="#license">How your license works</a>).</li>
+<li>No support desk. We read bug reports (see <a href="#support">Support</a>).</li>
+<li>Within 14 days of your first purchase, you can ask for a refund if a feature you needed is missing or a defect makes it unusable (see <a href="#refunds">Refunds</a>).</li>
+<li>We do <strong>not</strong> promise rankings, rich results or how any search engine or AI assistant uses your data.</li>
+</ul>
+<p>For web developers: as a yearly license, it fits into the maintenance fee you quote to your client.</p>
+<p class="toc">On this page: <a href="#example">Example</a>, <a href="#seo">With Yoast SEO or Rank Math</a>, <a href="#pricing">Pricing</a>, <a href="#requirements">What you need and what it cannot do</a>, <a href="#refunds">Refunds</a>, <a href="#faq">FAQ</a>.</p>
+<div class="layout"><div class="col">
+<section class="sec"><h2 id="example">What it looks like</h2>
+<ol class="flow" aria-label="How Sugata Pro works"><li><strong>Enter</strong><span>Locations, departments, products and services in the WordPress admin</span></li><li><strong>Publish</strong><span>Sugata Pro outputs them as company data (JSON-LD) on the pages you assign</span></li><li><strong>Read</strong><span>Helps search engines and AI assistants understand who the company is</span></li></ol>
+<p>In the admin screen, locations and departments are shown as a tree:</p>
+<p><img alt="The Locations screen: a head office, a branch under it, a department under the branch, and a second office" height="500" src="./assets/locations-en.png" width="766"></p>
+<p>To enter many at once, paste rows from a spreadsheet. Sugata shows the result for each row and adds nothing until you confirm:</p>
+<p><img alt="The bulk-entry check: four rows marked OK, and a box to confirm adding 4 items" height="396" src="./assets/bulk-confirm-en.png" width="704"></p>
+<p>(Screens from a test site with example data.)</p>
+<p>For a product, you enter one specification row:</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Specification</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oak dining table</td>
+<td>Width</td>
+<td>140 cm</td>
+</tr>
+</tbody>
+</table>
+<p>Sugata Pro publishes it on the page you assign (example data, shortened):</p>
+<details><summary>See the actual output</summary><pre><code>{
+  "@type": "Product",
+  "@id": "https://example.com/#k3m9q2x7v4b8",
+  "name": "Oak dining table",
+  "brand": { "@id": "https://example.com/#organization" },
+  "additionalProperty": [
+    { "@type": "PropertyValue", "name": "Width", "value": "140 cm" }
+  ]
+}
+</code></pre></details>
+<p>For a department assigned to a page, Sugata Pro also publishes the offices it sits in (example data, formatting shortened):</p>
+<details><summary>See the actual output</summary><pre><code>[
+  {
+    "@type": "Place",
+    "@id": "https://example.com/#h4q8m2x7k9v3",
+    "name": "Head office",
+    "address": { "@type": "PostalAddress", "addressLocality": "New York", "addressCountry": "US" }
+  },
+  {
+    "@type": "Place",
+    "@id": "https://example.com/#p7n3w5c2r8t6",
+    "name": "Boston branch",
+    "address": { "@type": "PostalAddress", "addressLocality": "Boston", "addressCountry": "US" },
+    "containedInPlace": { "@id": "https://example.com/#h4q8m2x7k9v3" }
+  },
+  {
+    "@type": "Organization",
+    "@id": "https://example.com/#d2k6v9m4x8b5",
+    "name": "Sales",
+    "parentOrganization": { "@id": "https://example.com/#organization" },
+    "location": { "@id": "https://example.com/#p7n3w5c2r8t6" }
+  }
+]
+</code></pre></details>
+<p>Each entry has an <code>@id</code>, and other entries point to it. A branch points to its head office with <code>containedInPlace</code>. A department points to the company (or to its parent department) with <code>parentOrganization</code>, and to its office with <code>location</code>.</p></section>
+<section class="sec"><h2 id="seo">With Yoast SEO or Rank Math</h2>
+<ul class="pair">
+<li><strong>Your SEO plugin may be enough</strong> if you only need the organization and the website (no locations, departments, products or services).</li>
+<li><strong>Pro is for</strong> publishing locations, departments, products and services linked to the Organization. On our test site's homepage, with the settings in the table below, the free Yoast SEO 27.9 and Rank Math 1.0.284 did not output these. We have not tested other page settings, or their paid or local-SEO add-ons.</li>
+<li><strong>To check your own site:</strong> open a page in a structured-data validator and look for the locations, departments, products or services you need. If they are missing, those are what Pro adds.</li>
+</ul>
+<p>Sugata only adds the company layer, so it is meant to sit next to your SEO plugin. Sugata's settings screen shows a notice when it detects Yoast SEO, Rank Math, All in One SEO or SEOPress. What we saw on the homepage of a local test site (Yoast SEO 27.9, Rank Math 1.0.284):</p>
+<table>
+<thead>
+<tr>
+<th>Your SEO plugin</th>
+<th>What is output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yoast SEO, organization not set up</td>
+<td>Yoast: WebSite and page data. Sugata: the Organization. Nothing twice.</td>
+</tr>
+<tr>
+<td>Yoast SEO, organization set up</td>
+<td>Both output an Organization with the same <code>@id</code> (<code>/#organization</code>), and Yoast's WebSite names it as publisher.</td>
+</tr>
+<tr>
+<td>Rank Math, Person (its default)</td>
+<td>Rank Math: a Person, WebSite and page data. Sugata: the Organization.</td>
+</tr>
+<tr>
+<td>Rank Math, Organization</td>
+<td>Both output an Organization with the same <code>@id</code> (<code>/#organization</code>), and Rank Math's WebSite names it as publisher.</td>
+</tr>
+</tbody>
+</table>
+<p>On that homepage, the SEO plugins output the site, the page and the organization (or person). Pro adds the locations, departments, products and services, each with an <code>@id</code> that links back to the Organization, on the pages you assign them to (see <a href="#example">the example</a>).</p>
+<p>Two Organizations with the same <code>@id</code> describe one thing: if their names or logos differ, the data contradicts itself. To keep one consistent set:</p>
+<ol>
+<li><strong>WebSite:</strong> keep your SEO plugin's, and leave <em>Output WebSite</em> unchecked in Sugata's settings.</li>
+<li><strong>Organization:</strong> either leave it unset in your SEO plugin, or enter exactly the same name and logo in both.</li>
+<li>Check the homepage with a structured-data validator.</li>
+</ol>
+<p>We have not tested All in One SEO or SEOPress, or any real site.</p></section>
+<section class="sec"><h2>What Pro adds (and what stays free)</h2>
+<table class="compare">
+<thead>
+<tr>
+<th></th>
+<th>Free</th>
+<th>Pro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organization (one) with address, contact point, logo, social profiles</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>WebSite</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Preview of the organization and WebSite output on the settings screen</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Multiple contact points (phone, email, by type)</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Multiple locations and departments (a tree: head office → branch → department)</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Products and services, with repeatable specification fields</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Specification-sheet PDF links on products</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Duplicate an entry as the starting point for the next one</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Import and export (backup before every import, undo included)</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Bulk entry: paste rows from a spreadsheet (CSV / tab-separated), check them before saving, undo afterwards</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Page assignments: choose which page publishes which entity</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Multilingual output with Polylang (default-language assignments are reused on translations)</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p>Pro holds up to 200 locations, departments, products and services in total.</p></section>
+<section class="sec"><h2>Who Pro is for</h2>
+<ul class="pair">
+<li><strong>A good fit:</strong> you build or run company sites that publish locations, departments, products, services or several contact points as company information, or that have pages in more than one language (Polylang), and you want this published consistently without editing JSON by hand.</li>
+<li><strong>Not a good fit:</strong> multisite (network) installations; shops that need prices, stock or reviews in their product data (Pro does not output offers; your shop plugin does that); WooCommerce product pages and custom post types; sites that rely on WPML (not tested on a real site); anyone who needs a support desk.</li>
+</ul></section>
+<section class="sec"><h2 id="license">How your license works</h2>
+<ul>
+<li><strong>In short: cancelling renewal or letting the license expire does not stop Pro output. It stops after a refund of your first purchase, a reversed payment or a fraudulent payment, or when you deactivate the license on that site.</strong></li>
+<li><strong>A yearly license is a right to keep using the version you installed, plus a year of updates</strong> (fixes and new versions for 12 months). If you do not renew, the Pro features you already set up keep working on your site; you stop receiving updates. We do not switch your output off when a license expires. We cannot promise that an old version will keep working with future versions of WordPress, PHP or other plugins.</li>
+<li>Your data is yours: it is stored in your own WordPress database and exported as a plain file whenever you want. Nothing you enter is sent to the licensing service.</li>
+<li>Deactivating or deleting the plugin does <strong>not</strong> delete your Pro data. To remove it, use <em>Recovery &amp; data → Delete all Pro data</em> before you leave.</li>
+</ul>
+<details><summary>If your first purchase is refunded or the license is revoked: details</summary>
+<ul>
+<li>We revoke a license only if (1) your first purchase is refunded, (2) your payment is reversed (for example by a chargeback or a dispute), or (3) the payment is found to be fraudulent.</li>
+<li>The same applies if the payment service revokes it for one of these reasons.</li>
+<li>The change may take up to about a day to reach your site.</li>
+<li>Your data stays in your database, and the free features keep working.</li>
+<li>Cancelling renewal, or letting the license expire, is not a revocation: Pro keeps working.</li>
+<li>While a renewal payment is being retried, the license may show as expired, and Pro keeps working.</li>
+<li>A refund of a renewal payment does not revoke the license; it is treated as an expiry.</li>
+<li>If a renewal payment keeps failing and the payment service cancels the subscription after its retries, we also treat it as an expiry: Pro keeps working, and updates stop.</li>
+<li>If the payment service cancels the license itself in that case, we will work to set it back to expired by hand; until then, Pro output may stop for a while.</li>
+</ul>
+</details></section>
+<section class="sec"><h2 id="requirements">Requirements and limits (please read before you buy)</h2>
+<p><strong>You need</strong></p>
+<ul>
+<li>WordPress 6.2+, PHP 7.4+, MySQL 5.5+ or MariaDB 10.0+ (utf8mb4 recommended).</li>
+<li>A single site and an <strong>administrator</strong> account (Pro screens and the page box are admin-only).</li>
+<li>The admin screens must be able to use the REST API (not blocked by a firewall or security plugin), and JavaScript.</li>
+<li>A server that can reach the licensing service (Freemius).</li>
+<li>Polylang, for multilingual sites.</li>
+<li>Payment in USD by card or PayPal; invoices come in Freemius's format.</li>
+<li>To save your data first on the <strong>production</strong> address (the site address cannot be changed silently later).</li>
+<li>If you use a free version older than 1.3.0, read <a href="#before-install">Before you install</a> first.</li>
+</ul>
+<p><strong>You get</strong></p>
+<ul>
+<li>Multiple contact points, locations, products and services published as JSON-LD.</li>
+<li>Output on the posts and pages you assign; contact points are added to your homepage organization.</li>
+<li>Export and import with a backup and undo, and bulk entry by pasting.</li>
+<li>Output that keeps working after the license expires.</li>
+<li>On multilingual sites, assignments stored on the default-language page and reused on translations.</li>
+<li>An export with your Pro data and page assignments (not the free version's company settings, and not the license).</li>
+</ul>
+<p><strong>Not supported (today)</strong></p>
+<ul>
+<li><strong>Multisite (network) installations.</strong></li>
+<li>Custom post types and WooCommerce product pages. A homepage set to "latest posts" cannot carry locations.</li>
+<li>Prices, stock and reviews (offers).</li>
+<li>Updates after the license expires.</li>
+<li><strong>WPML is not tested on a real site</strong> (the code follows its public API); WPML String Translation is not supported.</li>
+<li><strong>A support desk:</strong> we read bug reports but do not promise a reply (see <a href="#support">Support</a>).</li>
+<li>A screen to re-tie identifiers after moving the site; the bundled guide has the steps.</li>
+</ul></section>
+<section class="sec"><h2 id="pricing">Pricing (launch prices)</h2>
+<table>
+<thead>
+<tr>
+<th>Sites</th>
+<th>Per year (USD)</th>
+<th>Per site</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 site</td>
+<td>$59</td>
+<td>$59</td>
+</tr>
+<tr>
+<td>5 sites</td>
+<td>$149</td>
+<td>about $30</td>
+</tr>
+<tr>
+<td>20 sites</td>
+<td>$299</td>
+<td>about $15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to buy</strong> (after sales open)</p>
+<ol>
+<li>Once sales open, press the Buy button on this page and choose the number of sites. Checkout is run by Freemius.</li>
+<li>Check the total on the order review screen (tax included where it applies) and pay by card or PayPal.</li>
+<li>Freemius emails you the Pro zip, your license key and the install steps right away.</li>
+<li>In WordPress, go to Plugins → Add New Plugin → Upload Plugin, upload the zip, activate it, and enter the license key. If the license key screen does not appear, or you move on without entering the key, open a Sugata screen as an administrator and use the <em>Enter or check the license key</em> link.</li>
+</ol>
+<p id="before-install"><strong>Before you install.</strong> Activating Pro deactivates the free Sugata automatically (you may leave it inactive). <strong>If you delete a free version older than 1.3.0, your company settings are removed</strong>, so update it to 1.3.0 or later first. Multisite (network) installations are not supported and have not been tested; do not activate Pro for the network.</p>
+<ul>
+<li>Prices are in US dollars, and we do not show prices in other currencies. Your card issuer or PayPal may convert the amount into your own currency at its own rate and may charge a fee.</li>
+<li>The total you pay is shown on the order review screen before you confirm the purchase (any tax that applies is included there).</li>
+<li>You pay when you purchase, and each renewal is charged automatically to your payment method on the renewal date. <strong>Licenses renew automatically every year until you cancel.</strong></li>
+<li>Freemius may send a reminder email before a renewal, but we cannot promise when or whether it arrives. Do not rely on it: if you do not want to renew, cancel renewal in the customer portal before the renewal date. You can do this at any time, and the license stays valid until the end of the paid period.</li>
+<li>Renewal payments are not covered by the 14-day refund guarantee (see <a href="#refunds">Refunds</a>).</li>
+<li>Launch pricing may change for new purchases. A subscription you have already started keeps its price while it stays unchanged, and there is no renewal discount (see the payment service's terms).</li>
+</ul></section>
+<section class="sec"><h2 id="support">Support</h2>
+<p>Pro does not include a support desk. Use the bundled guides first (the <em>Sugata Pro Guide</em> and the <em>Recovery Guide</em>). If you find a bug or a security issue, email <strong>sugata.plugin@gmail.com</strong> with your Sugata version and what you did. We read every report, but we do not promise a reply, a fix, or a date, and questions about how to use Sugata are not answered. Emails from the payment service may use the word "support" (for example, "contact support"); that is the payment service's standard wording, not a promise of Pro support. Bug reports go only to the address above; refund requests may also be sent there (see <a href="#refunds">Refunds</a>). Invoices, payment methods, cancelling renewal and license recovery are handled by the payment service through the customer portal.</p></section>
+<section class="sec"><h2 id="refunds">Refunds</h2>
+<p>Within 14 days of your first purchase, if Sugata Pro lacks a feature you needed, or has a defect that makes its functions unusable (including a conflict with other plugins or themes), you can ask for a refund. Sending us the details (see <a href="#support">Support</a>) helps us fix the problem, but it is not a condition for a refund. After day 14, a first purchase is no longer covered by this guarantee. To ask, email <strong>sugata.plugin@gmail.com</strong> from the address you used to buy. Changing your mind without a reason is not covered. Renewals are not covered either, and upgrading a purchase or buying an additional license does not start a new refund period. When a refund of your first purchase is processed, Pro output on that site stops (see <a href="#license">How your license works</a>). The guarantee note on the checkout page is a short summary; the conditions on our <a href="refunds/">refund page</a> apply.</p></section>
+<section class="sec"><h2 id="faq">FAQ</h2>
+<div class="faq">
+<details class="qa"><summary>Is there a free version?</summary><p>Yes. Install <em>Sugata</em> from the WordPress plugin directory. The free version has one organization, WebSite and the output preview on the settings screen. Pro is delivered by email after purchase; see <a href="#pricing">How to buy</a>.</p></details>
+<details class="qa"><summary>Can the free and Pro versions run together?</summary><p>Only one runs at a time. Install Pro next to the free version and activate it: the free version is turned off automatically, and your company settings are kept. You may leave the free version installed but inactive. Before deleting an old free version, see <a href="#before-install">Before you install</a>.</p></details>
+<details class="qa"><summary>Does it work with my SEO plugin?</summary><p>Yes, it is meant to sit next to it. See <a href="#seo">With Yoast SEO or Rank Math</a>.</p></details>
+<details class="qa"><summary>Who sells it? Which currency? Invoices?</summary><p>Sugata Pro is developed by an individual developer based in Japan. Our name and address are available on request by email (sugata.plugin@gmail.com); we reply within 3 business days. Freemius, Inc., the payment service, sells Sugata Pro and handles checkout, payment and the invoice (it describes itself as the reseller and Merchant of Record). Prices are in USD; you receive an invoice from the payment service. Agencies can buy for a client. The license belongs to the account that bought it; any arrangement about the license between an agency and its client is between those two parties.</p></details>
+<details class="qa"><summary>How are "sites" counted?</summary><p>Each site address where you activate the license uses one slot. Local, development and staging sites that Freemius recognizes as such (for example <code>localhost</code>, <code>*.local</code>, <code>*.test</code>, <code>staging.*</code>) do not count. You can free a slot at any time by deactivating the license from the Account page in WP Admin; Pro output on that site then stops (your data stays).</p></details>
+<details class="qa"><summary>Editors cannot see the page box.</summary><p>Pro screens and the assignment box need administrator rights.</p></details>
+<details class="qa"><summary>Why can't I see anything on my page?</summary><p>Assign an entity to the page first, then clear your cache. Check the output with a structured-data validator. A product without an offer may show a warning there.</p></details>
+<details class="qa"><summary>Does Pro slow down my site?</summary><p>Pages with nothing assigned do not read Pro's data; the homepage reads it once per view to add your contact points. The stored data is capped at 512 KB.</p></details>
+<details class="qa"><summary>What data do you collect?</summary><p>None of what you enter. The licensing service receives only what is listed under <em>External services</em> in the plugin's readme, and only after you opt in or activate a license.</p></details>
+<details class="qa"><summary>What happens if I cancel renewal?</summary><p>Cancelling renewal only stops the next payment. There is no cancellation fee or penalty. Your license stays valid until the end of the period you paid for, and Pro keeps working as usual. After that, the Pro features you already installed keep working, but you no longer receive new versions. A refund of your first purchase is different: Pro output then stops (see <a href="#refunds">Refunds</a>).</p></details>
+<details class="qa"><summary>Can I try it first?</summary><p>There is no trial. The free version shows how Sugata works; Pro adds the features in the table above. If Pro lacks a feature you needed or does not work on your site, you can ask for a refund within 14 days of your first purchase (see <a href="#refunds">Refunds</a>).</p></details>
+</div></section>
+</div><aside class="side" aria-label="Summary"><p class="side-name">Sugata Pro</p><p class="side-price">From $59 a year</p><p class="side-note">US dollars</p><a class="btn primary" href="#pricing">See pricing</a><nav aria-label="On this page"><ul><li><a href="#example">Example</a></li><li><a href="#seo">With Yoast SEO or Rank Math</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#requirements">What you need and what it cannot do</a></li><li><a href="#refunds">Refunds</a></li><li><a href="#faq">FAQ</a></li></ul></nav></aside></div>
+</main>
+<footer><div class="bar"><nav><a href="./terms/">Terms</a> <a href="./privacy/">Privacy</a> <a href="./refunds/">Refunds</a></nav><p>Bug reports, refund requests and privacy requests: sugata.plugin@gmail.com. Invoices, payment methods and cancelling renewal are handled through the payment service (customer portal).</p><p>© Sugata</p></div></footer>
+</body>
+</html>

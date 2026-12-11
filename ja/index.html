@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sugata Pro — Sugata</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="../ja/">Sugata</a><nav><a href="../ja/" aria-current="page">Pro</a> <a href="../ja/#tokushoho">特定商取引法に基づく表記</a> <span aria-hidden="true">|</span> <a href="../" hreflang="en" lang="en">English</a></nav></div></header>
+<main>
+
+<div class="hero"><div><h1>Sugata Pro</h1><p class="tagline">会社情報を検索エンジンや AI アシスタント向けに出す、WordPress プラグイン Sugata の有料版</p><p class="lead"><strong>会社の拠点・部署・製品やサービスを WordPress の管理画面で一度入力すると、Sugata Pro が、検索エンジンや AI アシスタントが読める会社情報として出力します。いまの SEO プラグインと並べて使えます。</strong></p><p class="status">Pro はまだ販売していません。無料版は今すぐ使えます。</p>
+<p class="cta"><a class="btn primary" href="https://wordpress.org/plugins/sugata/">無料版をダウンロード</a></p></div><figure class="org" aria-label="例：管理画面で入れた拠点と部署と、ページへの出力"><div class="pane"><p class="pane-label">WordPress の管理画面で入力</p><ul class="tree"><li><span class="node">本社</span><small>拠点</small><ul><li><span class="node">大阪支社</span><small>拠点</small><ul><li><span class="node">営業部</span><small>部署</small></li></ul></li></ul></li><li><span class="node">名古屋営業所</span><small>拠点</small></li></ul></div><div class="pane"><p class="pane-label">ページに出力（JSON-LD）</p><pre class="out"><code>{ &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;本社&quot; }
+{ &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;大阪支社&quot;,
+  &quot;containedInPlace&quot;: … }
+{ &quot;@type&quot;: &quot;Organization&quot;, &quot;name&quot;: &quot;営業部&quot;,
+  &quot;location&quot;: … }</code></pre></div><figcaption>例のデータ（出力は一部を省略）。JSON-LD は、検索エンジンや AI アシスタントが読むための形式です。</figcaption></figure></div><dl class="facts"><div><dt>価格（米ドル）</dt><dd>年額 $59 から</dd></div><div><dt>更新をやめても</dt><dd>出力は止まりません</dd></div><div><dt>返金の申請</dt><dd>最初の購入から 14 日以内</dd></div><div><dt>登録できる項目</dt><dd>合計 200 件まで</dd></div></dl>
+<p>無料版は、会社（組織）1 つとサイトの情報を出します。Pro は、その会社の中身（拠点と部署、製品とサービス、複数の連絡先）を足して、会社につないで出します。事業所が 1 つの会社でも、製品やサービスを載せるなら Pro の出番です。Polylang（多言語化のプラグイン）で複数の言語のページがある時も、Pro が対応します。</p>
+
+<p>Sugata は、会社の情報を JSON-LD（schema.org）として出力し、検索エンジンや AI アシスタントが「どんな会社か」を理解する助けにします。SEO プラグインの置き換えではありません。組織・拠点と部署・製品とサービスという「会社の層」を足し、互いにつなぎます。</p>
+<p class="label"><strong>要点：</strong></p>
+<ul class="points">
+<li>ご担当の方へ：用意するのは、拠点・部署・製品・サービスの一覧です（表計算の表を貼り付けて、まとめて登録できます）。入れて設定するのは、制作会社など WordPress のサイトを管理する人です（管理者のアカウントが要ります）。</li>
+<li>SEO プラグインも組織の情報を出している時は、揃え方を<a href="#seo">Yoast SEO・Rank Math と並べる</a>で確かめてください。</li>
+<li>年額 $59 から（米ドル。<a href="#pricing">価格</a>を参照）。</li>
+<li>年額ライセンス 1 つ。更新をやめても、出力は止まりません（<a href="#license">ライセンスのしくみ</a>を参照）。</li>
+<li>サポートの窓口はありません。不具合の報告は読みます（<a href="#support">サポート</a>を参照）。</li>
+<li>最初の購入から 14 日以内なら、必要な機能が無い時や、不具合で使えない時に返金を申請できます（<a href="#refunds">返金</a>を参照）。</li>
+<li>順位・リッチリザルト・検索エンジンや AI アシスタントがデータをどう使うかは、<strong>お約束しません</strong>。</li>
+</ul>
+<p>制作者の方へ：年額なので、納品後の保守の費用として見積もりに入れられます。</p>
+<p class="toc">このページの中：<a href="#example">出力の例</a>、<a href="#seo">Yoast SEO・Rank Math と並べる</a>、<a href="#pricing">価格</a>、<a href="#requirements">必要なものと、できないこと</a>、<a href="#refunds">返金</a>、<a href="#faq">よくある質問</a>、<a href="#tokushoho">特定商取引法に基づく表記</a>。</p>
+<div class="layout"><div class="col">
+<section class="sec"><h2 id="example">出力の例</h2>
+<ol class="flow" aria-label="Sugata Pro のしくみ"><li><strong>入力</strong><span>WordPress の管理画面で、拠点・部署・製品・サービスを入れる</span></li><li><strong>出力</strong><span>割り当てたページに、Sugata Pro が会社情報（JSON-LD）として出す</span></li><li><strong>読む</strong><span>検索エンジンや AI アシスタントが「どんな会社か」を理解する助けになる</span></li></ol>
+<p>管理画面では、拠点と部署が木の形で並びます：</p>
+<p><img alt="拠点の画面。本社の下に支店、支店の下に部署、そしてもう 1 つの営業所" height="418" src="../assets/locations-ja.png" width="766"></p>
+<p>たくさんを一度に入れる時は、表計算の表を貼り付けます。行ごとの結果が出て、確定するまで何も追加しません：</p>
+<p><img alt="一括登録の確認。4 行が「問題なし」で、4 件を追加する確認の枠" height="400" src="../assets/bulk-confirm-ja.png" width="704"></p>
+<p>（例のデータを入れた試験用のサイトの画面です。）</p>
+<p>製品なら、仕様の行を 1 つ入力します：</p>
+<table>
+<thead>
+<tr>
+<th>製品</th>
+<th>仕様の項目</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>オーク材のダイニングテーブル</td>
+<td>幅</td>
+<td>140 cm</td>
+</tr>
+</tbody>
+</table>
+<p>Sugata Pro は、割り当てたページにこう出力します（例のデータ・一部を省略）：</p>
+<details><summary>実際の出力を見る</summary><pre><code>{
+  "@type": "Product",
+  "@id": "https://example.com/#k3m9q2x7v4b8",
+  "name": "オーク材のダイニングテーブル",
+  "brand": { "@id": "https://example.com/#organization" },
+  "additionalProperty": [
+    { "@type": "PropertyValue", "name": "幅", "value": "140 cm" }
+  ]
+}
+</code></pre></details>
+<p>部署をページに割り当てると、その部署がある拠点も一緒に出力します（例のデータ・改行を一部省略）：</p>
+<details><summary>実際の出力を見る</summary><pre><code>[
+  {
+    "@type": "Place",
+    "@id": "https://example.com/#h4q8m2x7k9v3",
+    "name": "本社",
+    "address": { "@type": "PostalAddress", "addressLocality": "千代田区", "addressCountry": "JP" }
+  },
+  {
+    "@type": "Place",
+    "@id": "https://example.com/#p7n3w5c2r8t6",
+    "name": "大阪支社",
+    "address": { "@type": "PostalAddress", "addressLocality": "大阪市", "addressCountry": "JP" },
+    "containedInPlace": { "@id": "https://example.com/#h4q8m2x7k9v3" }
+  },
+  {
+    "@type": "Organization",
+    "@id": "https://example.com/#d2k6v9m4x8b5",
+    "name": "営業部",
+    "parentOrganization": { "@id": "https://example.com/#organization" },
+    "location": { "@id": "https://example.com/#p7n3w5c2r8t6" }
+  }
+]
+</code></pre></details>
+<p>項目にはそれぞれ <code>@id</code> があり、ほかの項目はそれを指します。支店は <code>containedInPlace</code> で本社を指します。部署は <code>parentOrganization</code> で会社（または上の部署）を、<code>location</code> で拠点を指します。</p></section>
+<section class="sec"><h2 id="seo">Yoast SEO・Rank Math と並べる</h2>
+<ul class="pair">
+<li><strong>SEO プラグインで足りうる場合：</strong> 組織とサイトの情報だけが要る時（拠点・部署・製品・サービスを出さない時）。</li>
+<li><strong>Pro が要る場合：</strong> 拠点・部署・製品・サービスを、Organization につないで出したい時。手元の試験用サイトのトップページ（下の表の設定）では、無料の Yoast SEO 27.9 と Rank Math 1.0.284 は、これらを出しませんでした。他のページの設定や、有料版・ローカル SEO の追加機能は試していません。</li>
+<li><strong>お使いのサイトで確かめるには：</strong> 構造化データの検証ツールでページを開き、要る拠点・部署・製品・サービスが出ているかを見てください。出ていないものが、Pro で足せるものです。</li>
+</ul>
+<p>Sugata は会社の層を足すだけのもので、SEO プラグインと並べて使う前提で作っています。Sugata の設定画面は、Yoast SEO・Rank Math・All in One SEO・SEOPress を見つけると注意を出します。手元の試験用サイト（Yoast SEO 27.9・Rank Math 1.0.284）のトップページで見たこと：</p>
+<table>
+<thead>
+<tr>
+<th>SEO プラグインの設定</th>
+<th>出力されたもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yoast SEO・組織を設定しない</td>
+<td>Yoast：WebSite とページの情報。Sugata：Organization。二重に出たものは無し。</td>
+</tr>
+<tr>
+<td>Yoast SEO・組織を設定する</td>
+<td>どちらも同じ <code>@id</code>（<code>/#organization</code>）の Organization を出し、Yoast の WebSite がそれを発行者として指す。</td>
+</tr>
+<tr>
+<td>Rank Math・個人（初期の設定）</td>
+<td>Rank Math：Person・WebSite・ページの情報。Sugata：Organization。</td>
+</tr>
+<tr>
+<td>Rank Math・組織</td>
+<td>どちらも同じ <code>@id</code>（<code>/#organization</code>）の Organization を出し、Rank Math の WebSite がそれを発行者として指す。</td>
+</tr>
+</tbody>
+</table>
+<p>このトップページで SEO プラグインが出したのは、サイト・ページ・組織（または個人）でした。Pro が足すのは、拠点・部署・製品・サービスで、それぞれが <code>@id</code> を持って Organization につながり、割り当てたページに出ます（<a href="#example">出力の例</a>を参照）。</p>
+<p>同じ <code>@id</code> の Organization が 2 つあると、それは 1 つのものの説明になります。名前やロゴが食い違うと、データが矛盾します。揃えるには：</p>
+<ol>
+<li><strong>WebSite：</strong> SEO プラグインのものを残し、Sugata の設定の「WebSite を出力」はオフのままにします。</li>
+<li><strong>Organization：</strong> SEO プラグインで組織を設定しないか、両方にまったく同じ名前とロゴを入れます。</li>
+<li>構造化データの検証ツールでトップページを確かめます。</li>
+</ol>
+<p>All in One SEO・SEOPress は試していません。どの組み合わせも、実サイトでは確かめていません。</p></section>
+<section class="sec"><h2>Pro で増えるもの（無料のままのもの）</h2>
+<table class="compare">
+<thead>
+<tr>
+<th></th>
+<th>無料</th>
+<th>Pro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>組織（1 つ）：住所・連絡先・ロゴ・SNS</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>WebSite</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>設定画面での組織と WebSite の出力のプレビュー</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>連絡先を複数（電話・メール・種別ごと）</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>拠点と部署を複数（本社 → 支店 → 部署の階層）</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>製品とサービス（繰り返せる仕様の項目つき）</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>製品への仕様書 PDF のリンク</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>登録した項目を複製して、次の項目のひな形にする</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>取り込みと書き出し（取り込みの前に必ず退避・取り消しつき）</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>一括登録：表の行を貼り付け（CSV・タブ区切り）、保存の前に確認、後から取り消し</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>ページの割り当て（どのページにどの項目を出すか選ぶ）</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Polylang での多言語の出力（既定言語の割り当てを翻訳ページで使う）</td>
+<td>—</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p>Pro に登録できるのは、拠点・部署・製品・サービスを合わせて 200 件までです。</p></section>
+<section class="sec"><h2>Pro が向いている方・向いていない方</h2>
+<ul class="pair">
+<li><strong>向いている方：</strong> 拠点や部署、製品やサービス、複数の連絡先を、会社の情報として出したい会社や、Polylang で複数の言語のページがある会社のサイトを、作る・運営している方。JSON を手で書かずに、それらの情報を揃えて出したい方。</li>
+<li><strong>向いていない方：</strong> マルチサイト（ネットワーク）の環境。製品の価格・在庫・レビューを構造化データに出したいショップ（Pro は Offer を出しません。ショップのプラグインが出します）。WooCommerce の商品ページやカスタム投稿タイプへの出力。WPML を使うサイト（実サイトでは未確認）。サポートの窓口が必要な方。</li>
+</ul></section>
+<section class="sec"><h2 id="license">ライセンスのしくみ</h2>
+<ul>
+<li><strong>要点：更新をやめても、期限が切れても、Pro の出力は止まりません。止まるのは、最初の購入の返金・支払いの取り消し・不正な支払いのときと、そのサイトでライセンスを解除したときです。</strong></li>
+<li><strong>年額のライセンスは、「入れた版を使い続ける権利」と「1 年分の更新」（12 か月間の修正と新しい版）です。</strong> 更新しなくても、設定済みの Pro の機能はサイトで動き続けます。受け取れなくなるのは更新だけです。ライセンスが切れても、出力を止めることはしません。古い版が、将来の WordPress・PHP・他のプラグインで動き続けることは約束できません。</li>
+<li>データはお客様のものです。お客様自身の WordPress のデータベースに保存され、いつでも普通のファイルとして書き出せます。入力した内容は、ライセンスの提供元には送られません。</li>
+<li>プラグインを無効にしたり削除しても、Pro のデータは<strong>削除されません</strong>。消すときは、やめる前に「復旧とデータの管理 → Pro データをすべて削除する」を使ってください。</li>
+</ul>
+<details><summary>最初の購入の返金・ライセンスの取り消しの詳細</summary>
+<ul>
+<li>私たちがライセンスを取り消すのは、(1) 最初の購入を返金したとき、(2) 支払いが取り消されたとき（チャージバックや異議の申立てなど）、(3) 支払いが不正と判明したとき、だけです。</li>
+<li>決済サービスがこれらの理由で取り消した場合も同じです。</li>
+<li>サイトに反映されるまで、最大で約 1 日かかることがあります。</li>
+<li>データはお客様のデータベースに残り、無料の機能は動き続けます。</li>
+<li>更新の停止や期限切れは取り消しではなく、Pro は動き続けます。</li>
+<li>更新の支払いを再試行している間は、ライセンスが期限切れと表示されることがありますが、Pro は動き続けます。</li>
+<li>更新の支払いの返金では、ライセンスは取り消さず、期限切れと同じ扱いにします。</li>
+<li>更新の支払いが失敗し続け、決済サービスが再試行の後に購読を取り消した場合も、期限切れと同じ扱いにします（Pro は動き続け、更新が止まります）。</li>
+<li>その際に決済サービスがライセンスまで取り消した場合は、私たちが手で期限切れの状態に戻すよう対応します。</li>
+<li>戻るまでの間、Pro の出力が止まることがあります。</li>
+</ul>
+</details></section>
+<section class="sec"><h2 id="requirements">必要なものと、できないこと（購入の前にお読みください）</h2>
+<p><strong>必要なもの</strong></p>
+<ul>
+<li>WordPress 6.2 以上・PHP 7.4 以上・MySQL 5.5 以上または MariaDB 10.0 以上（utf8mb4 を推奨）。</li>
+<li><strong>単一のサイト</strong>と<strong>管理者</strong>のアカウント（Pro の画面とページの割り当ての箱は管理者だけ）。</li>
+<li>管理画面から REST API が使えること（ファイアウォールやセキュリティプラグインが止めていない）と、JavaScript。</li>
+<li>ライセンスの提供元（Freemius）へ、サーバーから通信できること。</li>
+<li>多言語サイトでは Polylang。</li>
+<li>支払いは USD で、カードまたは PayPal。請求書は決済サービスの書式です。</li>
+<li><strong>本番のサイトのアドレスで最初に保存すること</strong>（後から黙っては変えられません）。</li>
+<li>1.3.0 より前の無料版をお使いなら、先に<a href="#before-install">インストールの前に</a>をお読みください。</li>
+</ul>
+<p><strong>できること</strong></p>
+<ul>
+<li>複数の連絡先・拠点・製品・サービスを JSON-LD で出す。</li>
+<li>割り当てた投稿・固定ページに出力する。連絡先はトップページの会社情報に加わる。</li>
+<li>退避と取り消しつきの書き出し・取り込み、貼り付けでの一括登録。</li>
+<li>ライセンスの期限が切れても、出力は続く。</li>
+<li>多言語サイトでは、割り当ては既定言語のページに保存され、翻訳ページで使われる。</li>
+<li>書き出しに入るのは Pro のデータとページの割り当て（無料版の会社情報とライセンスは入りません）。</li>
+</ul>
+<p><strong>できないこと（現時点）</strong></p>
+<ul>
+<li><strong>マルチサイト（ネットワーク）での利用。</strong></li>
+<li>カスタム投稿タイプ・WooCommerce の商品ページへの割り当て。トップが「最新の投稿」の設定だと、拠点をトップに出せない。</li>
+<li>価格・在庫・レビュー（Offer）の出力。</li>
+<li>期限後の更新。</li>
+<li><strong>WPML は実サイトでは未確認</strong>（公開 API に沿って書いてある）。WPML String Translation は非対応。</li>
+<li><strong>サポートの窓口：</strong> 不具合の報告は読みますが、返信は約束しません（<a href="#support">サポート</a>を参照）。</li>
+<li>サイトの移転の後に識別子を付け直す画面。同梱の手順書の手順で付け直せます。</li>
+</ul></section>
+<section class="sec"><h2 id="pricing">価格（開始時の価格）</h2>
+<table>
+<thead>
+<tr>
+<th>サイト数</th>
+<th>年額（USD）</th>
+<th>1 サイトあたり</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 サイト</td>
+<td>$59</td>
+<td>$59</td>
+</tr>
+<tr>
+<td>5 サイト</td>
+<td>$149</td>
+<td>約 $30</td>
+</tr>
+<tr>
+<td>20 サイト</td>
+<td>$299</td>
+<td>約 $15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>買い方</strong>（販売の開始後）</p>
+<ol>
+<li>販売の開始後に、このページの購入ボタンを押し、サイト数を選びます。購入の手続きは Freemius が行います。</li>
+<li>確認画面で総額（税金が加わる場合は含む）を確かめ、カードか PayPal で支払います。</li>
+<li>すぐに Freemius から、Pro の zip・ライセンスキー・インストールの手順がメールで届きます。</li>
+<li>WordPress の「プラグイン → 新規プラグインを追加 → プラグインのアップロード」で zip をアップロードして有効化し、ライセンスキーを入力します。入力の画面が出ない時や、入力せずに先へ進んだ時は、管理者として Sugata の画面を開くと出る「ライセンスキーを入力・確認する」のリンクから入力できます。</li>
+</ol>
+<p id="before-install"><strong>インストールの前に。</strong> Pro を有効にすると、無料版の Sugata は自動的に無効になります（無効のまま残して構いません）。<strong>1.3.0 より前の無料版を削除すると、会社情報の設定が消えます。</strong> 削除するなら、先に 1.3.0 以降へ更新してください。マルチサイト（ネットワーク）の環境には対応しておらず、動作も確認していません。ネットワークでの有効化はしないでください。</p>
+<ul>
+<li>価格は米ドルです。円など他の通貨の金額は表示しません。お支払いのカード会社や PayPal が、それぞれのレートで自国の通貨に換算することがあり、手数料がかかる場合があります。</li>
+<li>お支払い総額は、購入手続きの確認画面に表示されます（税金が加わる場合は、その画面の金額に含まれます）。</li>
+<li>お支払いは購入時の前払いで、更新の代金は更新日に、登録のお支払い方法へ自動で請求されます。<strong>ライセンスは、解約するまで毎年自動で更新されます。</strong></li>
+<li>更新の前に、Freemius からお知らせのメールが届くことがありますが、届く時期や、届くことは約束できません。メールをあてにせず、更新を望まないときは、更新日の前に、お客様のポータルから更新を止めてください（いつでも止められ、ライセンスは支払い済みの期間の終わりまで有効です）。</li>
+<li>更新の支払いは、14 日間の返金保証の対象外です（<a href="#refunds">返金</a>を参照）。</li>
+<li>開始時の価格は、新規の購入について変わることがあります。すでに始まった購読は、内容を変えない限り価格が変わりません。更新時の割引はありません（決済サービスの規定を参照）。</li>
+</ul></section>
+<section class="sec"><h2 id="support">サポート</h2>
+<p>Pro にはサポートの窓口はありません。まず、同梱の手順書（「Sugata Pro の手順書」「復旧の手順書」）をご覧ください。不具合やセキュリティの問題を見つけたときは、Sugata のバージョンと、何をしたかを添えて <strong>sugata.plugin@gmail.com</strong> へメールをください。すべての報告を読みますが、返信・修正・日程はお約束しません。使い方のご質問にはお答えしていません。決済サービスのメールには「サポート」（support）という語が出ることがありますが、それは決済サービスの定型の文面であり、Pro のサポートをお約束するものではありません。不具合の報告は上のアドレスだけで受け付けます。返金の申請も上のアドレスで受け付けます（<a href="#refunds">返金</a>を参照）。請求書・支払い方法・更新の停止・ライセンスキーの再取得は、決済サービス（顧客ポータル）が扱います。</p></section>
+<section class="sec"><h2 id="refunds">返金</h2>
+<p>初回の購入から 14 日以内に、Sugata Pro に必要な機能が無い、または機能が使えなくなる不具合（他のプラグインやテーマとの競合を含む）がある場合は、返金を申請できます。詳細をお送りいただく（<a href="#support">サポート</a>を参照）と不具合の解決に役立ちますが、返金の条件ではありません。14 日を過ぎると、この保証の対象外です。申請は、購入時のメールアドレスから <strong>sugata.plugin@gmail.com</strong> へご連絡ください。「気が変わった」という理由だけでは、返金の対象になりません。更新も対象外で、購入のアップグレードや追加ライセンスの購入では、新たな返金の期間は始まりません。最初の購入の返金が処理されると、そのサイトの Pro の出力は止まります（<a href="#license">ライセンスのしくみ</a>を参照）。購入画面の保証の表示は要約です。条件は<a href="refunds/">返金のページ</a>のとおりです。</p></section>
+<section class="sec"><h2 id="faq">よくある質問</h2>
+<div class="faq">
+<details class="qa"><summary>無料版はありますか？</summary><p>あります。WordPress のプラグインディレクトリから「Sugata」を入れてください。無料版は、組織 1 つ・WebSite・設定画面での出力のプレビューに対応します。Pro は購入後にメールでお届けします（<a href="#pricing">買い方</a>を参照）。</p></details>
+<details class="qa"><summary>無料版と Pro は一緒に動きますか？</summary><p>動くのはどちらか 1 つだけです。無料版と並べて Pro を入れて有効化すると、無料版は自動で無効になり、会社の設定は残ります。無料版は、入れたまま無効にしておいて構いません。古い無料版を削除する前に、<a href="#before-install">インストールの前に</a>をご覧ください。</p></details>
+<details class="qa"><summary>いま使っている SEO プラグインと一緒に使えますか？</summary><p>使えます。並べて使う前提で作っています。<a href="#seo">Yoast SEO・Rank Math と並べる</a>を参照してください。</p></details>
+<details class="qa"><summary>販売者は？ 通貨は？ 請求書は？</summary><p>Sugata Pro は、日本在住の個人事業者（開発者）が開発しています。氏名・住所は、メールでご請求いただければ 3 営業日以内にお知らせします（<a href="#tokushoho">特定商取引法に基づく表記</a>を参照）。Sugata Pro の販売・購入手続き・決済・請求書の発行は、決済サービスの Freemius, Inc. が行います（同社は自らを再販売者・Merchant of Record としています）。 価格は USD で、請求書は決済サービスから届きます。制作会社がお客様の代わりに購入できます。ライセンスは購入したアカウントに属します。ライセンスについての制作会社と依頼者の間の取り決めは、当事者どうしのことです。</p></details>
+<details class="qa"><summary>「サイト」はどう数えますか？</summary><p>ライセンスは、有効化したサイトのアドレスごとに 1 枠を使います。<code>localhost</code> や <code>*.local</code>、<code>*.test</code>、<code>staging.*</code> など、Freemius が開発・ステージング環境と判定するサイトは数えません。枠は、WP 管理画面の「アカウント」のページで「ライセンスを無効化」すればいつでも解放できます。解除したサイトでは、Pro の出力が止まります（データは残ります）。</p></details>
+<details class="qa"><summary>編集者に割り当ての箱が見えません。</summary><p>Pro の画面と割り当ての箱は、管理者の権限が必要です。</p></details>
+<details class="qa"><summary>ページに何も出ません。</summary><p>先にそのページへ項目を割り当て、キャッシュを削除してください。構造化データの検証ツールで確認できます。オファーのない製品は、検証ツールで警告が出ることがあります。</p></details>
+<details class="qa"><summary>サイトは遅くなりますか？</summary><p>何も割り当てていないページでは、Pro のデータを読みません。トップページでは、連絡先を加えるために表示のたびに 1 回読みます。保存データの上限は 512 KB です。</p></details>
+<details class="qa"><summary>どんなデータを集めますか？</summary><p>入力した内容は、何も集めません。ライセンスの提供元には、プラグインの readme の「External services」に書いたものだけが、オプトインまたはライセンスの有効化の後に送られます。</p></details>
+<details class="qa"><summary>更新を止める（解約する）とどうなりますか？</summary><p>更新を止めると、次の支払いが止まるだけです。解約の手数料や違約金はありません。ライセンスは、お支払い済みの期間の終わりまで有効で、Pro はこれまでどおり動きます。その後も、すでに入れた Pro の機能は動き続けますが、新しい版は受け取れません。最初の購入の返金は別で、その場合は Pro の出力が止まります（<a href="#refunds">返金</a>を参照）。</p></details>
+<details class="qa"><summary>試せますか？</summary><p>トライアルはありません。無料版で Sugata の動作を確かめられ、Pro は上の表の機能を加えるものです。必要な機能が無い、またはお使いのサイトで動かない場合は、初回の購入から 14 日以内に返金を申請できます（<a href="#refunds">返金</a>を参照）。</p></details>
+</div></section>
+<section class="sec"><h2 id="tokushoho">特定商取引法に基づく表記</h2>
+<p>Sugata Pro の販売・決済・請求書の発行は Freemius, Inc. が行います。この表は、日本の特定商取引法が当てはまる場合に備えた表示です。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表示を行う事業者（開発者）</td>
+<td>日本在住の個人事業者です。氏名・住所は、sugata.plugin@gmail.com へメールでご請求いただければ、3 営業日以内にお知らせします。</td>
+</tr>
+<tr>
+<td>販売・購入手続き・決済・請求書</td>
+<td>Freemius, Inc.（米国の決済サービス。同社は自らを再販売者・Merchant of Record としています）</td>
+</tr>
+<tr>
+<td>お問い合わせ</td>
+<td>sugata.plugin@gmail.com へのメールでお受けします（電話でのお問い合わせは受け付けていません）</td>
+</tr>
+<tr>
+<td>販売価格</td>
+<td>年額 1 サイト $59／5 サイト $149／20 サイト $299（米ドル）。税が加わる場合は、購入手続きの確認画面の総額に含まれます</td>
+</tr>
+<tr>
+<td>価格以外の費用</td>
+<td>カード会社や PayPal の通貨換算の手数料がかかる場合があります</td>
+</tr>
+<tr>
+<td>支払いの時期と方法</td>
+<td>購入時に前払い（カードまたは PayPal）。更新の代金は、毎年の更新日に、決済サービスが登録のお支払い方法へ自動で請求します</td>
+</tr>
+<tr>
+<td>自動更新</td>
+<td>解約するまで 1 年ごとに自動で更新されます（更新の金額は購入時と同じです。購読の内容を変えない限り変わりません）。更新日の前に、顧客ポータルからいつでも止められ、ライセンスは支払い済みの期間の終わりまで有効です</td>
+</tr>
+<tr>
+<td>提供の時期</td>
+<td>決済の完了後すぐに、ダウンロードのリンクとライセンスキーが決済サービスからメールで届きます</td>
+</tr>
+<tr>
+<td>返金・解約</td>
+<td>初回の購入から 14 日以内は、条件に従って返金を申請できます（<a href="#refunds">返金</a>を参照）。14 日を過ぎると、この保証の対象外です。更新の支払いは返金保証の対象外です。「気が変わった」という理由だけでは、返金の対象になりません</td>
+</tr>
+<tr>
+<td>動作環境</td>
+<td><a href="#requirements">必要なものと、できないこと</a>のとおり（WordPress 6.2 以上・PHP 7.4 以上ほか。マルチサイトは対象外）</td>
+</tr>
+</tbody>
+</table></section>
+</div><aside class="side" aria-label="概要"><p class="side-name">Sugata Pro</p><p class="side-price">年額 $59 から</p><p class="side-note">米ドル</p><a class="btn primary" href="#pricing">価格を見る</a><nav aria-label="このページの中"><ul><li><a href="#example">出力の例</a></li><li><a href="#seo">Yoast SEO・Rank Math と並べる</a></li><li><a href="#pricing">価格</a></li><li><a href="#requirements">必要なものと、できないこと</a></li><li><a href="#refunds">返金</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#tokushoho">特定商取引法に基づく表記</a></li></ul></nav></aside></div>
+</main>
+<footer><div class="bar"><nav><a href="../ja/terms/">利用条件</a> <a href="../ja/privacy/">プライバシー</a> <a href="../ja/refunds/">返金</a></nav><p>不具合の報告・返金の申請・プライバシーの依頼：sugata.plugin@gmail.com。請求書・支払い方法・更新の停止は、決済サービス（顧客ポータル）が扱います。</p><p>© Sugata</p></div></footer>
+</body>
+</html>
